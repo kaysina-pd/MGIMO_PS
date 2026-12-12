@@ -1,0 +1,112 @@
+26/12/12 10:12:02 INFO SparkContext: Running Spark version 3.5.6
+26/12/12 10:12:02 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/12 10:12:02 INFO SparkContext: Java version 11.0.27
+26/12/12 10:12:02 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/12 10:12:02 INFO ResourceUtils: ==============================================================
+26/12/12 10:12:02 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/12 10:12:02 INFO ResourceUtils: ==============================================================
+26/12/12 10:12:02 INFO SparkContext: Submitted application: PolinaKaisinaSparkML
+26/12/12 10:12:02 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/12 10:12:02 INFO ResourceProfile: Limiting resource is cpu
+26/12/12 10:12:02 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/12 10:12:03 INFO SecurityManager: Changing view acls to: root
+26/12/12 10:12:03 INFO SecurityManager: Changing modify acls to: root
+26/12/12 10:12:03 INFO SecurityManager: Changing view acls groups to: 
+26/12/12 10:12:03 INFO SecurityManager: Changing modify acls groups to: 
+26/12/12 10:12:03 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/12 10:12:04 INFO Utils: Successfully started service 'sparkDriver' on port 46193.
+26/12/12 10:12:04 INFO SparkEnv: Registering MapOutputTracker
+26/12/12 10:12:04 INFO SparkEnv: Registering BlockManagerMaster
+26/12/12 10:12:04 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/12 10:12:04 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/12 10:12:04 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/12 10:12:04 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-38ab0feb-aebe-4b06-9d7b-8a40e248d39d
+26/12/12 10:12:04 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/12 10:12:04 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/12 10:12:04 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/12 10:12:04 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/12 10:12:05 INFO Executor: Starting executor ID driver on host 9dacadda863b
+26/12/12 10:12:05 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/12 10:12:05 INFO Executor: Java version 11.0.27
+26/12/12 10:12:05 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/12 10:12:05 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@42b60038 for default.
+26/12/12 10:12:05 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 45625.
+26/12/12 10:12:05 INFO NettyBlockTransferService: Server created on 9dacadda863b:45625
+26/12/12 10:12:05 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/12 10:12:05 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 9dacadda863b, 45625, None)
+26/12/12 10:12:05 INFO BlockManagerMasterEndpoint: Registering block manager 9dacadda863b:45625 with 434.4 MiB RAM, BlockManagerId(driver, 9dacadda863b, 45625, None)
+26/12/12 10:12:05 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 9dacadda863b, 45625, None)
+26/12/12 10:12:05 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 9dacadda863b, 45625, None)
+
+==================== Задание 1 ====================
+Индексы марок автомобилей: ['Ford', 'Nissan', 'Toyota', 'BMW']
++---+------+--------------------------------------------------------------+
+|id |price |scaled_features                                               |
++---+------+--------------------------------------------------------------+
+|1  |12000 |[0.6419407387663693,-0.7262730392025407,-0.7793741540434868]  |
+|2  |45000 |[-1.155493329779465,0.2269603247508211,-0.05195827693623229]  |
+|3  |80000 |[0.6419407387663693,0.8624492340530623,0.8573115694478359]    |
+|4  |8000  |[-0.2567762955065478,-1.6795064031559026,-0.9612281233203006] |
+|5  |50000 |[-1.155493329779465,0.5447047794019417,-0.05195827693623229]  |
+|6  |150000|[1.5406577730392863,1.1801936887041828,1.7665814158319042]    |
+|7  |20000 |[-0.2567762955065478,-0.40852858455142016,-0.7793741540434868]|
++---+------+--------------------------------------------------------------+
+
+
+==================== Задание 2 ====================
+Веса признаков: [22666.610026794693,1.3740826633278675,-18855.90119433739]  intercept: -45731980.54562134
++---+-----+-----------------+
+|id |price|prediction       |
++---+-----+-----------------+
+|3  |18000|35917.943191953  |
+|7  |15000|8638.425807751715|
++---+-----+-----------------+
+
+R2: -79.33829209634098
+
+==================== Задание 3 ====================
++---------+--------+-----------------------------------------+----------+
+|client_id|approved|probability                              |prediction|
++---------+--------+-----------------------------------------+----------+
+|3        |1       |[1.568414158076923E-7,0.9999998431585841]|1.0       |
+|7        |1       |[0.052333914689761264,0.9476660853102388]|1.0       |
+|9        |1       |[7.364900456184272E-5,0.9999263509954381]|1.0       |
+|10       |0       |[0.9545696840009964,0.0454303159990036]  |0.0       |
++---------+--------+-----------------------------------------+----------+
+
+ROC AUC: 1.0
+
+==================== Задание 4 ====================
+CV fold: Row(fold=0, quality=0, count=3)
+CV fold: Row(fold=0, quality=1, count=2)
+CV fold: Row(fold=1, quality=0, count=2)
+CV fold: Row(fold=1, quality=1, count=1)
+CV AUC: [0.4166666666666667, 0.625, 0.4166666666666667, 0.625]
+Оптимальная глубина: 2 Деревьев: 10
++---+-------+----------+
+|id |quality|prediction|
++---+-------+----------+
+|3  |1      |0.0       |
+|7  |1      |0.0       |
+|9  |1      |0.0       |
+|10 |1      |1.0       |
++---+-------+----------+
+
+ROC AUC не определена: в тесте только один класс
+ROC AUC на тестовой выборке: None
+
+==================== Задание 5 ====================
++---------+-----+----------------------------------------+----------+
+|client_id|churn|probability                             |prediction|
++---------+-----+----------------------------------------+----------+
+|3        |1    |[0.06587782434721744,0.9341221756527825]|1.0       |
+|7        |0    |[0.9341221756527824,0.06587782434721756]|0.0       |
+|9        |0    |[0.9341221756527824,0.06587782434721756]|0.0       |
+|10       |0    |[0.9341221756527824,0.06587782434721756]|0.0       |
+|14       |0    |[0.9341221756527824,0.06587782434721756]|0.0       |
+|15       |0    |[0.9341221756527824,0.06587782434721756]|0.0       |
+|16       |1    |[0.06587782434721744,0.9341221756527825]|1.0       |
+|20       |0    |[0.9341221756527824,0.06587782434721756]|0.0       |
++---------+-----+----------------------------------------+----------+
+
+ROC AUC: 1.0
